@@ -12,6 +12,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "i": "^0.3.7"
+    "cors": "^2.8.6",
+    "i": "^0.3.7",
+    "mysql2": "^3.26.0"
   }
 }
