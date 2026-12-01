@@ -3,17 +3,14 @@ const API = 'http://localhost:3000';
 const tabela = document.getElementById('tabelaProdutos');
 const mensagem = document.getElementById('mensagem');
 const pesquisa = document.getElementById('pesquisa');
-
 const modal = document.getElementById('modalCadastro');
 const formulario = document.getElementById('formProduto');
-
 const btnCadastrar = document.getElementById('btnCadastrar');
 const btnCancelar = document.getElementById('btnCancelar');
 
 let produtos = [];
 let produtoEditando = null;
 
-// LISTAR PRODUTOS
 async function listarProdutos() {
     try {
         const resposta = await fetch(`${API}/listar`);
@@ -32,7 +29,6 @@ async function listarProdutos() {
     }
 }
 
-// MOSTRAR PRODUTOS NA TABELA
 function mostrarProdutos(lista) {
     tabela.innerHTML = '';
 
@@ -72,7 +68,6 @@ function mostrarProdutos(lista) {
     });
 }
 
-// EVITAR INSERÇÃO DE HTML INDEVIDO
 function escaparHTML(texto) {
     return String(texto).replace(/[&<>"']/g, caractere => ({
         '&': '&amp;',
@@ -83,7 +78,6 @@ function escaparHTML(texto) {
     })[caractere]);
 }
 
-// ABRIR MODAL PARA CADASTRAR
 btnCadastrar.addEventListener('click', () => {
     produtoEditando = null;
     formulario.reset();
@@ -94,12 +88,10 @@ btnCadastrar.addEventListener('click', () => {
     modal.showModal();
 });
 
-// FECHAR MODAL
 btnCancelar.addEventListener('click', () => {
     modal.close();
 });
 
-// CADASTRAR OU EDITAR
 formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
 
@@ -112,10 +104,8 @@ formulario.addEventListener('submit', async (evento) => {
         quantidade: document.getElementById('quantidade').value,
         imagem_url: document.getElementById('imagem_url').value.trim(),
         data_lancamento: document.getElementById('data_lancamento').value,
-        condicao: document.querySelector(
-            'input[name="condicao"]:checked'
-        )?.value,
-        destaque: document.getElementById('destaque').checked
+        condicao: document.querySelector('condicao')?.value,
+        destaque: document.getElementById('destaque')
     };
 
     if (!formulario.checkValidity()) {
@@ -159,13 +149,12 @@ formulario.addEventListener('submit', async (evento) => {
     }
 });
 
-// EDITAR E EXCLUIR
+
 tabela.addEventListener('click', async (evento) => {
     const id = evento.target.dataset.id;
 
     if (!id) return;
 
-    // EDITAR
     if (evento.target.classList.contains('btn-editar')) {
         const produto = produtos.find(p => p.id == id);
 
@@ -200,7 +189,6 @@ tabela.addEventListener('click', async (evento) => {
         modal.showModal();
     }
 
-    // EXCLUIR
     if (evento.target.classList.contains('btn-excluir')) {
         if (!confirm('Deseja realmente excluir este produto?')) {
             return;
@@ -230,7 +218,6 @@ tabela.addEventListener('click', async (evento) => {
     }
 });
 
-// PESQUISAR PRODUTOS
 pesquisa.addEventListener('input', () => {
     const termo = pesquisa.value.toLowerCase();
 
