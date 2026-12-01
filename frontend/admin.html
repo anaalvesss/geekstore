@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeekStore - Administrativo</title>
+<link rel="stylesheet" href=".//css/style.css">
+<link rel="stylesheet" href=".//css/admin.css">
+</head>
+<body>
+<header>
+<h1>GeekStore</h1>
+<p>Painel administrativo de produtos</p>
+<br>
+<a href="index.html">Voltar para a loja</a>
+</header>
+<main class="container">
+<div class="titulo-secao">
+<div>
+<h2>Gerenciar produtos</h2>
+<p>Cadastre, edite, pesquise e exclua produtos.</p>
+</div>
+<button type="button" id="btnCadastrar">
+Cadastrar Produto
+</button>
+</div>
+<p id="mensagem" class="mensagem"></p>
+<label for="pesquisa">Pesquisar produto:</label>
+<input type="text" id="pesquisa" placeholder="Digite o nome do produto">
+<br><br>
+<div class="tabela-responsiva">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nome</th>
+<th>Categoria</th>
+<th>Preço</th>
+<th>Estoque</th>
+<th>Ações</th>
+</tr>
+</thead>
+<tbody id="tabelaProdutos">
+<tr>
+<td colspan="6">Carregando produtos...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+<dialog id="modalCadastro">
+<h2 id="tituloModal">Cadastrar Produto</h2>
+<form id="formProduto">
+<label for="nome">Nome do produto</label>
+<input type="text" id="nome" placeholder="Digite o nome" required maxlength="100">
+
+<label for="categoria">Categoria</label>
+<select id="categoria" required>
+<option value="">Selecione uma categoria</option>
+<option value="Games e Consoles">Games e Consoles</option>
+<option value="Periféricos">Periféricos</option>
+<option value="Colecionáveis">Colecionáveis</option>
+<option value="Mangás e HQs">Mangás e HQs</option>
+<option value="Roupas Geek">Roupas Geek</option>
+<option value="Hardware">Hardware</option>
+</select>
+<label for="descricao">Descrição</label>
+<textarea id="descricao" placeholder="Descreva o produto" required></textarea>
+<label for="marca">Marca</label>
+<input type="text" id="marca" placeholder="Digite a marca" required maxlength="100">
+
+<label for="preco">Preço (R$)</label>
+<input type="number" id="preco" min="0" step="0.01" placeholder="0.00" required>
+<label for="quantidade">Quantidade em estoque</label>
+<input type="number" id="quantidade" min="0" step="1" placeholder="Quantidade" required>
+<label for="imagem_url">URL da imagem</label>
+
+<input type="url" id="imagem_url" placeholder="https://site.com/imagem.jpg" required>
+
+<label for="data_lancamento">Data de lançamento</label>
+<input type="date" id="data_lancamento">
+
+<label>Condição</label>
+<label>
+<input type="radio" name="condicao" value="novo" required>
+   Novo
+</label>
+
+<label>
+<input type="radio" name="condicao" value="usado">
+   Usado
+</label>
+
+<div class="acoes">
+<button type="button" id="btnCancelar" class="cancelar">
+   Cancelar
+</button>
+
+<button type="submit">
+    Cadastrar
+</button>
+</div>
+</form>
+</dialog>
+<script src=".//js/admin.js"></script>
+</body>
+</html>

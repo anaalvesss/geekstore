@@ -1,0 +1,154 @@
+.painel {
+max-width: 1100px;
+margin: 40px auto;
+padding: 0 20px;
+}
+.mensagem {
+margin: 15px 0;
+font-weight: bold;
+font-size: 14px;
+}
+.mensagem.sucesso {
+color: #16804a;
+}
+.mensagem.erro {
+color: #c0395b;
+}
+#pesquisa {
+width: 100%;
+max-width: 400px;
+padding: 11px;
+border: 1px solid #bda9c5;
+border-radius: 6px;
+font-size: 15px;
+margin-top: 8px;
+background: white;
+}
+#pesquisa:focus {
+outline: 2px solid #00d9d0;
+border-color: #00d9d0;
+}
+.tabela-responsiva {
+width: 100%;
+overflow-x: auto;
+background: white;
+border-radius: 10px;
+border: 1px solid #00d9d0;
+box-shadow: 0 4px 12px #211b3530;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+text-align: left;
+}
+thead {
+background: #211b35;
+color: white;
+}
+th {
+padding: 14px;
+font-size: 14px;
+}
+td {
+padding: 14px;
+border-bottom: 1px solid #f0dce8;
+font-size: 14px;
+}
+tbody tr:hover {
+background: #fff0f7;
+}
+.btn-editar {
+background: #00d9d0;
+color: #211b35;
+margin-right: 5px;
+}
+.btn-excluir {
+background: #c0395b;
+color: white;
+}
+.btn-editar:hover {
+background: #00b5ae;
+color: white;
+}
+.btn-excluir:hover {
+background: #a52d4b;
+}
+dialog {
+width: min(90%, 500px);
+max-height: 90vh;
+overflow-y: auto;
+margin: auto;
+padding: 25px;
+border: 2px solid #ff70b7;
+border-radius: 12px;
+background: #fff8fc;
+box-shadow: 0 4px 15px #211b3540;
+}
+dialog::backdrop {
+background: #00000099;
+}
+dialog h2 {
+margin-bottom: 20px;
+color: #211b35;
+}
+form label {
+display: block;
+margin: 14px 0 8px;
+font-weight: bold;
+color: #211b35;
+}
+form input,
+form select,
+form textarea {
+width: 100%;
+padding: 11px;
+border: 1px solid #bda9c5;
+border-radius: 6px;
+font-size: 15px;
+font-family: Arial, sans-serif;
+}
+form textarea {
+min-height: 80px;
+resize: vertical;
+}
+form input:focus,
+form select:focus,
+form textarea:focus {
+outline: 2px solid #00d9d0;
+border-color: #00d9d0;
+}
+form input[type="radio"],
+form input[type="checkbox"] {
+width: auto;
+margin-right: 6px;
+accent-color: #ff70b7;
+}
+.acoes {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+margin-top: 24px;
+}
+button.cancelar {
+background: #e9dce8;
+color: #211b35;
+}
+button.cancelar:hover {
+background: #d5c1d5;
+color: #211b35;
+}
+@media (max-width: 600px) {
+.titulo-secao {
+align-items: flex-start;
+}
+.tabela-responsiva {
+overflow-x: auto;
+}
+dialog {
+width: 95%;
+padding: 18px;
+}
+th, td {
+padding: 10px;
+}
+}

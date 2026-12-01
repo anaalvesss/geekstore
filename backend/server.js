@@ -17,8 +17,6 @@ db.connect((erro)=>{
     }
 })
 
-// nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque 
-
 const mostrarProdutos = (req, res) => {
     const sql = "SELECT nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque from produtos"
 
@@ -29,7 +27,7 @@ const mostrarProdutos = (req, res) => {
         res.send(resultados)
     })
 }
-//Cadastrar Disco
+
 const novoProduto = (req, res)=>{
     const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque } = req.body
 
