@@ -17,8 +17,10 @@ db.connect((erro)=>{
     }
 })
 
+// nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque 
+
 const mostrarProdutos = (req, res) => {
-    const sql = "SELECT id, album, artista, genero, imagem_url, preco from discos"
+    const sql = "SELECT nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque from produtos"
 
     db.query(sql,(erro, resultados)=>{
         if(erro){
@@ -28,56 +30,54 @@ const mostrarProdutos = (req, res) => {
     })
 }
 //Cadastrar Disco
-const novoDisco = (req, res)=>{
-    const{album, artista, genero, imagem, preco}= req.body
+const novoProduto = (req, res)=>{
+    const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque } = req.body
 
-        if(album && artista && genero && imagem && preco){
-            const sql = "INSERT INTO discos (album, artista, genero, imagem_url, preco) VALUES (?, ?, ?, ?, ?)"
-            const valores = [album, artista, genero, imagem, preco]
+        if(nome && categoria && descricao && marca && imagem_url && condicao){
+            const sql = "INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            const valores = [nome, categoria, descricao, marca, imagem_url, condicao]
 
             db.query(sql, valores, (erro, resultado)=>{
                 if(erro){
-                    return res.status(500).send("Erro ao inserir disco")
+                    return res.status(500).send("Erro ao inserir produto")
                 }
-                res.send("Disco cadastrado com sucesso")
+                res.send("Produto cadastrado com sucesso")
             })
         }else{
             res.status(400).send("Erro: Preencha todos os campos")
         }
 }
-//Alterar o Disco
-const atualizarDisco = (req, res)=>{
+const atualizarProduto = (req, res)=>{
     const {id} = req.params
     const {album, artista, genero, imagem, preco} = req.body
 
-    if(album && artista && genero && imagem && preco){
-        const sql = "UPDATE discos SET album = ?, artista = ?, genero = ?, imagem_url = ?, preco = ? WHERE id = ?"
-        const valores = [album, artista, genero, imagem, preco, id]
+    if(nome && categoria && descricao && marca && imagem_url && condicao){
+        const sql = "UPDATE produtos SET nome = ?, categoria = ?, descricao = ?, marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lancamento = ?, condicao = ?, destaque = ? WHERE id = ?"
+        const valores = [nome, categoria, descricao, marca, imagem_url, condicao]
 
         db.query(sql,valores,(erro, resultado)=>{
             if(erro){
-                return res.status(500).send("Erro ao atualizar disco")
+                return res.status(500).send("Erro ao atualizar produto")
             }
-            res.send("Disco atualizado com sucesso")
+            res.send("Produto atualizado com sucesso")
         })
     }else{
         res.status(400).send("Erro: Preencha todos os campos")
     }
 }
-//Delete Discos
-const deletarDisco = (req, res)=>{
+
+const deletarProduto = (req, res)=>{
     const{id}=req.params
-    const sql="DELETE FROM discos WHERE id = ?"
+    const sql="DELETE FROM produtos WHERE id = ?"
 
     db.query(sql,[id],(erro,resultado)=>{
         if(erro){
-            return res.status(500).send("Erro ao deletar disco")
+            return res.status(500).send("Erro ao deletar produto")
         }
-        res.send("Disco deletado com sucesso")
+        res.send("Produto deletado com sucesso")
     })
 }
 
-//Middlewares
 const app = express()
 
 app.use(cors())
@@ -86,12 +86,11 @@ app.use(express.urlencoded({extended: true}))
 
 const porta = 3000
 
-//Rotas
-app.get("/listar",mostrarDiscos)
-app.post("/cadastrar", novoDisco)
-app.put("/atualizar/:id",atualizarDisco)
-app.delete("/deletar/:id",deletarDisco)
+app.get("/listar",mostrarProdutos)
+app.post("/cadastrar", novoProduto)
+app.put("/atualizar/:id",atualizarProduto)
+app.delete("/deletar/:id",deletarProduto)
 
 app.listen(porta,()=>{
-    console.log(`Servidor rodando (alegria) porta ${porta}`)
+    console.log(`Servidor rodando na porta ${porta}`)
 })

@@ -2,10 +2,13 @@ CREATE DATABASE IF NOT EXISTS db_geekstore;
 
 USE db_geekstore;
 
-CREATE TABLE IF NOT EXISTS produtos ( 
+DROP TABLE IF EXISTS produtos;
+
+CREATE TABLE produtos ( 
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR (100) NOT NULL,
-    categoria VARCHAR (50) NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    categoria VARCHAR(50) NOT NULL,
+    descricao TEXT NOT NULL,
     marca VARCHAR(100) NOT NULL,
     preco DECIMAL(10,2) NOT NULL,
     quantidade INT NOT NULL,
@@ -17,8 +20,8 @@ CREATE TABLE IF NOT EXISTS produtos (
 );
 
 INSERT INTO produtos(nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES
-('Teclado Mecânico RGB Switch Blue', 'Periféricos Gamer', 'Teclado mecânico compacto 60% com iluminação RGB customizável e switches táteis.', 'Redragon', 289.90, 15, 'https://placehold.co', '2024-05-10', 'Novo', TRUE),
-('Action Figure Cyberpunk Samurai', 'Colecionáveis', 'Estátua colecionável em PVC de alta densidade com 25cm e base iluminada.', 'Bandai', 459.00, 5, 'https://placehold.co', '2023-11-20', 'Novo', TRUE),
-('Console Retro portátil 64GB', 'Games e Consoles', 'Console portátil emulador com tela IPS de 3.5 polegadas e mais de 10.000 jogos clássicos.', 'Anbernic', 399.50, 8, 'https://placehold.co', '2024-01-15', 'Novo', FALSE),
-('Box Mangá Akuma No Blade Vol. 1-5', 'Mangás e HQs', 'Coleção completa do primeiro arco com pôster exclusivo e acabamento fosco.', 'Panini', 149.90, 20, 'https://placehold.co', '2022-08-05', 'Usado', FALSE),
-('Headset Wireless 7.1 Surround', 'Periféricos Gamer', 'Fone sem fio com bateria de 30 horas, microfone removível e almofadas em espuma de memória.', 'HyperX', 549.00, 12, 'https://placehold.co', '2024-09-01', 'Novo', TRUE);
+('Réplica Master Sword em Aço', 'Colecionáveis', 'Espada com bainha azul detalhada e suporte de parede.', 'Nintendo / Hylian Forge', 649.90, 12, 'https://www.tendamedieval.com.br/produto/espada-master-sword-the-legend-of-zelda-tamanho-real-azul.html', '2023-05-12', 'Novo', TRUE),
+('Luminária Bloco de Interrogação', 'Decoração Geek', 'Luminária de mesa recarregável que emite o som clássico de moeda.', 'Paladone', 149.90, 35, 'https://amazon.com.br', '2022-11-10', 'Novo', TRUE),
+('Machado Leviatã Tamanho Real', 'Réplicas e Cosplay', 'Réplica detalhada do machado de Kratos de resina.', 'Santa Monica Studio Gear', 489.00, 8, 'https://toyshow.com.br', '2022-11-09', 'Novo', FALSE),
+('Tocha de Parede LED Pixelada', 'Iluminação', 'Tocha decorativa articulada.', 'Mojang / ThinkGeek', 119.50, 50, 'https://geekdemilhoes.com.br/produtos/luminaria-tocha-minecraft-led-minecraft-decoracao/', '2021-08-15', 'Novo', FALSE),
+('Cubo de Companhia Pelúcia', 'Pelúcias', 'Pelúcia macia de 20cm do icônico Weighted Companion Cube da Aperture Science.', 'Valve', 135.00, 20, '•  https://glitchgear.com', '2020-03-20', 'Novo', TRUE);
