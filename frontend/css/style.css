@@ -14,6 +14,36 @@ color: #fff;
 padding: 30px 8%;
 border-bottom: 4px solid #ff70b7;
 }
+header {
+    background-color: #211a35;
+    border-bottom: 4px solid #ff4da6;
+    padding: 20px 30px;
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.logo {
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+}
+
+.titulo-loja h1 {
+    color: white;
+    margin: 0;
+}
+
+.titulo-loja p {
+    color: white;
+    margin-top: 5px;
+}
+
 header h1 {
 margin-bottom: 8px;
 font-weight: 700;
