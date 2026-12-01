@@ -49,9 +49,9 @@ function mostrarProdutos(lista) {
             <td>${escaparHTML(produto.nome)}</td>
             <td>${escaparHTML(produto.categoria)}</td>
             <td>${Number(produto.preco).toLocaleString('pt-BR', {
-                style: 'currency',
-                currency: 'BRL'
-            })}</td>
+            style: 'currency',
+            currency: 'BRL'
+        })}</td>
             <td>${produto.quantidade}</td>
             <td>
                 <button class="btn-editar" data-id="${produto.id}">
@@ -100,13 +100,14 @@ formulario.addEventListener('submit', async (evento) => {
         categoria: document.getElementById('categoria').value,
         descricao: document.getElementById('descricao').value.trim(),
         marca: document.getElementById('marca').value.trim(),
-        preco: document.getElementById('preco').value,
-        quantidade: document.getElementById('quantidade').value,
-        imagem_url: document.getElementById('imagem_url').value.trim(),
-        data_lancamento: document.getElementById('data_lancamento').value,
-        condicao: document.querySelector('condicao')?.value,
-        destaque: document.getElementById('destaque')
+        preco: Number(document.getElementById('preco').value),
+        quantidade: Number(document.getElementById('quantidade').value),
+        imagem_url: document.getElementById('imagem_url').value.trim() || null,
+        data_lancamento: document.getElementById('data_lancamento').value || null,
+        destaque: document.getElementById('destaque').checked,
+        condicao: document.querySelector('input[name="condicao"]:checked')?.value,
     };
+
 
     if (!formulario.checkValidity()) {
         formulario.reportValidity();
@@ -128,8 +129,18 @@ formulario.addEventListener('submit', async (evento) => {
             body: JSON.stringify(dados)
         });
 
-        const resultado = await resposta.json();
+        const texto = await resposta.text();
 
+        let resultado;
+
+        try {
+            resultado = JSON.parse(texto);
+        } catch {
+            throw new Error(texto);
+        }
+        if (!resposta.ok) {
+            throw new Error(resultado.erro || 'Erro ao salvar produto.');
+        }
         if (!resposta.ok) {
             throw new Error(resultado.erro || 'Erro ao salvar produto.');
         }
@@ -172,11 +183,8 @@ tabela.addEventListener('click', async (evento) => {
         document.getElementById('preco').value = produto.preco;
         document.getElementById('quantidade').value = produto.quantidade;
         document.getElementById('imagem_url').value = produto.imagem_url;
-        document.getElementById('data_lancamento').value =
-            produto.data_lancamento
-                ? String(produto.data_lancamento).slice(0, 10)
-                : '';
-
+        document.getElementById('data_lancamento').value = produto.data_lancamento ? String(produto.data_lancamento).slice(0, 10) : '';
+        document.querySelector(`input[name="condicao"][value="${produto.condicao}"]`).checked = true;
         const condicao = document.querySelector(
             `input[name="condicao"][value="${produto.condicao}"]`
         );
@@ -190,10 +198,6 @@ tabela.addEventListener('click', async (evento) => {
     }
 
     if (evento.target.classList.contains('btn-excluir')) {
-        if (!confirm('Deseja realmente excluir este produto?')) {
-            return;
-        }
-
         try {
             const resposta = await fetch(`${API}/deletar/${id}`, {
                 method: 'DELETE'
@@ -227,6 +231,5 @@ pesquisa.addEventListener('input', () => {
 
     mostrarProdutos(filtrados);
 });
-
 
 listarProdutos();
